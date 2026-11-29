@@ -18,12 +18,12 @@ import (
 type NoopRiverClient struct{}
 
 func (_ *NoopRiverClient) InsertTx(_ context.Context, _ pgx.Tx, _ river.JobArgs, _ *river.InsertOpts) (*rivertype.JobInsertResult, error) {
-	slog.Warn("InsertTx: noop producer dropped insertTx call")
+	slog.Warn("RiverClient: InsertTx: noop producer dropped insertTx call")
 	return nil, nil
 }
 
 func (_ *NoopRiverClient) Insert(_ context.Context, _ river.JobArgs, _ *river.InsertOpts) (*rivertype.JobInsertResult, error) {
-	slog.Warn("Insert: noop producer dropped insert call")
+	slog.Warn("RiverClient: Insert: noop producer dropped insert call")
 	return nil, nil
 }
 

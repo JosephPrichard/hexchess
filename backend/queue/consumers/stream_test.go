@@ -34,12 +34,20 @@ func (h *testEventHandler) handleEvent(_ context.Context, bytes []byte) error {
 
 	h.lock.Lock()
 	h.outputEvents = append(h.outputEvents, e)
-	h.lock.Unlock()
-
 	if len(h.outputEvents) == h.wantEventCount {
 		h.cancel()
 	}
+	h.lock.Unlock()
+
 	return nil
+}
+
+func (h *testEventHandler) getOutputEvents() []testEvent {
+	h.lock.Lock()
+	events := make([]testEvent, len(h.outputEvents))
+	copy(events, h.outputEvents)
+	h.lock.Unlock()
+	return events
 }
 
 func TestRedisConsumer(t *testing.T) {
@@ -114,12 +122,12 @@ func TestRedisConsumer(t *testing.T) {
 				require.NoError(t, err)
 			}
 
-			h := testEventHandler{cancel: cancel, wantEventCount: len(tt.wantEvents)}
+			handler := testEventHandler{cancel: cancel, wantEventCount: len(tt.wantEvents)}
 			consumer := StreamConsumer{
 				ctx:   ctx,
 				redis: testinfra.Redis.PrimaryClient,
 
-				consumeFunc: h.handleEvent,
+				consumeFunc: handler.handleEvent,
 
 				streamKey:     consumingStream,
 				consumerGroup: "consumer-group",
@@ -129,7 +137,7 @@ func TestRedisConsumer(t *testing.T) {
 			}
 			consumer.Consume()
 
-			assert.ElementsMatch(t, tt.wantEvents, h.outputEvents)
+			assert.ElementsMatch(t, tt.wantEvents, handler.getOutputEvents())
 		})
 	}
 }

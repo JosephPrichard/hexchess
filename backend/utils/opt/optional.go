@@ -12,7 +12,10 @@ type Option[T any] struct {
 }
 
 func (o Option[T]) String() string {
-	return fmt.Sprintf("%s", o.Value)
+	if o.Present {
+		return fmt.Sprintf("%+v", o.Value)
+	}
+	return "empty"
 }
 
 var jsonNull = []byte("null")

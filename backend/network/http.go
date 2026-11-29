@@ -200,7 +200,7 @@ func NewHttpServices(config HttpServerConfig) HttpServices {
 	profileService := user.NewProfileService(config.AWS, config.Dispatcher, config.Entropy)
 	sessionService := session.NewSessionService(config.Redis)
 	tournamentUpdater := tournament.NewTournamentUpdater(config.Database, config.Redis, riverProducer)
-	tournamentRetriever := tournament.NewRetrieveTournamentService(config.Database.Querier, config.Redis)
+	tournamentRetriever := tournament.NewTournamentRetriever(config.Database.Querier, config.Redis)
 	tournamentNotifier := tournament.NewTournamentNotifier(leaderboardService, config.Pubsub)
 	activeUserService := user.NewActiveUserService(config.Redis, config.Pubsub)
 	chatService := game.NewChatService(config.Redis, config.Database.Querier, config.EsClient, config.Entropy, config.Dispatcher)

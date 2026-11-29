@@ -26,7 +26,7 @@ type TournamentRetriever struct {
 	redis   cache.Redis
 }
 
-func NewRetrieveTournamentService(querier query.Querier, redis cache.Redis) *TournamentRetriever {
+func NewTournamentRetriever(querier query.Querier, redis cache.Redis) *TournamentRetriever {
 	return &TournamentRetriever{querier: querier, redis: redis}
 }
 

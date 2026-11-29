@@ -16,7 +16,7 @@ import (
 func setupRetrieveTournamentTest(t slogutil.TestLogger) (*TournamentRetriever, itest.TestInfra) {
 	infra := itest.SetupIntegrationTest(t)
 
-	service := NewRetrieveTournamentService(
+	service := NewTournamentRetriever(
 		infra.Database.Querier,
 		infra.Redis,
 	)

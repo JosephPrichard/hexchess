@@ -20,7 +20,7 @@ func init() {
 		Level: slog.LevelInfo,
 	})
 	slog.SetDefault(slog.New(
-		NewLogRecordHandler("Default", stderrHandler),
+		NewLogRecordHandler("Hexchess", stderrHandler),
 	))
 }
 
