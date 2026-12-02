@@ -41,20 +41,17 @@ func (service *TournamentRetriever) GetTournament(ctx context.Context, tournamen
 
 	eg.Go(func() (err error) {
 		tournamentRow, err = service.querier.SelectTournamentByID(egCtx, pgtype.UUID{Bytes: tournamentKey, Valid: true})
-		return serrors.New(
-			"select tournament by key", err, "key", tournamentKey)
+		return err
 	})
 
 	eg.Go(func() (err error) {
 		participantRows, err = service.querier.SelectParticipantsWithUserByTournamentID(egCtx, pgtype.UUID{Bytes: tournamentKey, Valid: true})
-		return serrors.New(
-			"select participants by tournament key", err, "key", tournamentKey)
+		return err
 	})
 
 	eg.Go(func() (err error) {
 		matchRows, err = service.querier.SelectReplayMatchesByTournamentID(egCtx, pgtype.UUID{Bytes: tournamentKey, Valid: true})
-		return serrors.New(
-			"select replay matches by tournament key", err, "key", tournamentKey)
+		return err
 	})
 
 	if err := eg.Wait(); err != nil {

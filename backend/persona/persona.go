@@ -51,27 +51,27 @@ func (service *PersonaService) GetPersona(ctx context.Context, userID int64, per
 	eg, egCtx := errgroup.WithContext(ctx)
 
 	eg.Go(func() (err error) {
-		// special case: get user by id operation will not be cancelled by error group cancellation
+		// special case: get user by id operation will not be canceled by error group cancellation
 		userData, err = service.getPersonaUserByID(ctx, userID)
 		if err != nil {
-			userDataErr = serrors.New("get user", err, "userID", userID)
+			userDataErr = err
 		}
 		return userDataErr
 	})
 
 	eg.Go(func() (err error) {
 		stats, err = service.getPersonaUserStats(egCtx, userID)
-		return serrors.New("get user stats", err, "userID", userID)
+		return err
 	})
 
 	eg.Go(func() (err error) {
 		leaderboardRanks, err = service.getPersonaLeaderboardRanks(egCtx, userID, gamedata.GameModeEnums)
-		return serrors.New("get user leaderboard ranks", err, "userID", userID)
+		return err
 	})
 
 	eg.Go(func() (err error) {
 		replayList, err = service.getReplaysByQuery(egCtx, userID, perPage)
-		return serrors.New("get user replays", err, "userID", userID)
+		return err
 	})
 
 	egErr := eg.Wait()

@@ -71,8 +71,7 @@ func (service *ChessMetadataService) GetGameMetadata(ctx context.Context, player
 		perPage := opt.Some[int32](count)
 
 		chessMetas, err = service.getGameMetadata(egCtx, userID, afterOrdering, perPage)
-
-		return serrors.New("get all game metadata after ordering", err, "afterOrdering", afterOrdering)
+		return err
 	})
 	if player.Present {
 		eg.Go(func() (err error) {
@@ -81,8 +80,7 @@ func (service *ChessMetadataService) GetGameMetadata(ctx context.Context, player
 			perPage := opt.None[int32]()
 
 			userChessMetas, err = service.getGameMetadata(ctx, userID, afterOrdering, perPage)
-
-			return serrors.New("get user game metadata", err, "userID", player.ID)
+			return err
 		})
 	}
 

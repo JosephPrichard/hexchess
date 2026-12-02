@@ -187,11 +187,11 @@ func (service *UserSearchService) searchUsersEs(ctx context.Context, searchInput
 
 	eg.Go(func() (err error) {
 		userRows, err = service.querier.SelectUsersByIDs(egCtx, userIDs)
-		return serrors.New("select users by user ids", err, "userIDs", userIDs)
+		return err
 	})
 	eg.Go(func() (err error) {
 		eloRows, err = service.querier.SelectUserElosByIDs(egCtx, userIDs)
-		return serrors.New("select elos by user ids", err, "userIDs", userIDs)
+		return err
 	})
 
 	if err := eg.Wait(); err != nil {

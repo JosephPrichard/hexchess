@@ -147,11 +147,11 @@ func (service *LeaderboardService) GetLeaderboardUser(ctx context.Context, userI
 			ID:   userID,
 			Mode: query.ModeEnum(mode.String()),
 		})
-		return serrors.New("select user with elos by userID", err, "userID", userID)
+		return err
 	})
 	eg.Go(func() (err error) {
 		rankScore, err = service.redis.PrimaryClient.ZRankWithScore(egCtx, cache.FmtLeaderboardZSet(mode.String()), strUserID).Result()
-		return serrors.New("get user rank by userID", err, "userID", userID)
+		return err
 	})
 
 	if err := eg.Wait(); err != nil {
